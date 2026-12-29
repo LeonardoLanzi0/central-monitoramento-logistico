@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Central de monitoramento logístico com dados inteiramente fictícios. Projeto de portfólio de Leonardo Lanzi.">
+  <title>Rota Clara | Central de Monitoramento</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/demo-data.js"></script><script defer src="js/core.js"></script><script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Pular para o conteúdo</a>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu de operação">
+      <div class="brand"><div class="brand-sign" aria-hidden="true"><span></span><span></span><span></span></div><div class="brand-name">ROTA<span>CLARA</span><small>LOGÍSTICA</small></div><button id="toggleMenu" class="menu-toggle" type="button" title="Recolher menu" aria-label="Recolher menu" aria-expanded="true">‹</button></div>
+      <div class="sidebar-body">
+        <p class="side-label">OPERAÇÃO</p>
+        <nav class="navigation" aria-label="Visões operacionais">
+          <button class="nav-item active" data-mode="month" aria-label="Visão geral" title="Visão geral" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-text">Visão geral</span></button>
+          <button class="nav-item" data-mode="today" aria-label="Cargas de hoje" title="Cargas de hoje"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-text">Cargas de hoje</span></button>
+          <button class="nav-item" data-mode="active" aria-label="Em andamento" title="Em andamento"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-text">Em andamento</span></button>
+          <button class="nav-item" data-mode="analytics" aria-label="Indicadores" title="Indicadores"><span class="nav-icon analytics-icon" aria-hidden="true">▥</span><span class="nav-text">Indicadores</span></button>
+        </nav>
+        <div class="sidebar-filters" id="sidebarFilters">
+          <p class="side-label">CONSULTA</p>
+          <label for="modeSelect">Filtrar por</label>
+          <select id="modeSelect"><option value="">Escolher filtro</option><option value="all">Geral</option><option value="client">Cliente</option><option value="nf">Nota fiscal</option><option value="plate">Placa do cavalo</option><option value="driver">Motorista</option><option value="date">Data de programação</option></select>
+          <div id="clientFilter" class="filter-group" hidden><label for="clientSelect">Cliente</label><select id="clientSelect"><option value="">Todos os clientes</option></select></div>
+          <form id="searchForm" class="filter-group" hidden><label id="searchLabel" for="searchInput"></label><input id="searchInput" type="search" autocomplete="off"><button class="search-sidebar" type="submit">Pesquisar</button></form>
+          <div id="dateFilter" class="filter-group" hidden><label id="dateLabel" for="dateInput">Data de programação</label><input id="dateInput" type="date"><button id="clearDate" class="subtle-button" type="button">Todas as datas</button></div>
+          <button class="subtle-button clear-filter" id="clearFilters" type="button" hidden>Limpar filtros</button>
+        </div>
+      </div>
+      <div class="sidebar-bottom"><div class="demo-dot"></div><div class="side-footer"><strong>Ambiente demonstrativo</strong><small>Dados sintéticos · Portfólio</small></div></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div><p class="eyebrow">OPERAÇÕES / MONITORAMENTO</p><h1>Central de Monitoramento</h1><p id="contextLine" class="context">Visão geral mensal</p></div><div class="header-meta"><div class="sample-pill"><span></span> DADOS FICTÍCIOS</div><div class="refdate">Data de referência <strong id="referenceDate"></strong></div></div></header>
+      <main id="main-content">
+        <div class="section-heading"><div><h2 id="viewTitle">Visão geral</h2><p id="viewDescription">Acompanhe as cargas programadas no mês selecionado.</p></div><div class="view-actions"><div class="month-fields" id="monthFields"><label class="sr-only" for="monthSelect">Mês</label><select id="monthSelect"></select><label class="sr-only" for="yearSelect">Ano</label><select id="yearSelect"></select></div><div id="analyticsClientFields" hidden><label class="sr-only" for="analyticsClient">Cliente dos indicadores</label><select id="analyticsClient"><option value="">Todos os clientes</option></select></div><button id="refreshBtn" class="refresh" title="Recarregar base sintética"><span aria-hidden="true">↻</span> Atualizar</button></div></div>
+        <div id="operationalView">
+        <section id="alertBanner" class="alert-banner" aria-label="Atrasos operacionais" hidden>
+          <div class="alert-emblem" aria-hidden="true">!</div><div class="alert-copy"><strong id="alertTitle"></strong><small>Entrega prevista anterior à referência e carga não finalizada.</small></div>
+          <button id="alertToggle" type="button"></button>
+        </section>
+        <section aria-label="Indicadores da consulta" class="cards" id="cards"></section>
+        <section class="table-card" aria-label="Cargas consultadas">
+          <div class="table-toolbar"><div><h2>Cargas monitoradas</h2><div id="resultCount" class="result-count" role="status" aria-live="polite"></div></div><div class="table-tools"><button id="clearStatus" class="chip-clear" hidden>Limpar status ×</button><label for="pageSize">Por página</label><select id="pageSize"><option>10</option><option>20</option><option>50</option></select></div></div>
+          <div class="table-scroll"><table><thead><tr><th scope="col"><button data-sort="programacao">NF / Programação <span class="sort-arrow">▼</span></button></th><th scope="col"><button data-sort="placa">Placa do cavalo <span></span></button></th><th scope="col"><button data-sort="cliente">Cliente <span></span></button></th><th scope="col"><button data-sort="status">Status <span></span></button></th><th scope="col"><button data-sort="motorista">Motorista <span></span></button></th><th scope="col"><button data-sort="esperaTotal">Espera total <span></span></button></th><th scope="col">Detalhes</th></tr></thead><tbody id="loadRows"></tbody></table><div class="empty" id="empty" hidden><span class="empty-icon" aria-hidden="true">⌕</span><strong>Nenhuma carga encontrada</strong><p>Altere a consulta ou limpe os filtros para ver outros registros.</p><button id="emptyClear" class="refresh">Limpar filtros</button></div></div>
+          <footer class="pagination"><span id="pageInfo"></span><div><button id="prevPage" aria-label="Página anterior">‹</button><div id="pageNumbers"></div><button id="nextPage" aria-label="Próxima página">›</button></div></footer>
+        </section>
+        </div>
+        <section id="analyticsView" aria-label="Análise gerencial" hidden>
+          <div id="analyticsCards" class="analytics-cards"></div>
+          <div class="analytics-grid">
+            <section class="analysis-panel" aria-labelledby="trendTitle">
+              <div class="panel-heading"><div><h3 id="trendTitle">Evolução mensal</h3><p>Cargas programadas nos últimos 6 meses do recorte</p></div></div>
+              <div class="chart-legend"><span><i class="legend-total"></i>Total</span><span><i class="legend-done"></i>Finalizadas</span></div>
+              <div class="trend-units">Finalizadas / total</div><div id="trendChart" class="trend-chart"></div>
+            </section>
+            <section class="analysis-panel" aria-labelledby="clientTitle">
+              <div class="panel-heading"><div><h3 id="clientTitle">Volume por cliente</h3><p>Distribuição e finalização no mês selecionado</p></div></div>
+              <div id="clientChart" class="client-chart"></div>
+            </section>
+          </div>
+          <section class="analysis-panel client-table-panel" aria-labelledby="performanceTitle">
+            <div class="panel-heading"><div><h3 id="performanceTitle">Desempenho por cliente</h3><p>Pontualidade da chegada: finalizadas com previsão e chegada registradas.</p></div></div>
+            <div class="table-scroll"><table class="analytics-table"><thead><tr><th>Cliente</th><th>Total</th><th>Finalizadas</th><th>Em operação</th><th>Atrasos abertos</th><th>Chegaram no prazo</th><th>Pontualidade</th></tr></thead><tbody id="performanceRows"></tbody></table></div>
+            <p class="method-note" id="analyticsNote"></p>
+          </section>
+        </section>
+        <footer class="data-footer"><div class="data-status"><span class="live-dot"></span><span id="lastUpdate"></span></div><span id="quality"></span><span>Projeto de portfólio · Leonardo Lanzi</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="detailDialog" aria-labelledby="modalTitle"><div class="modal-header"><div><p class="eyebrow">ACOMPANHAMENTO LOGÍSTICO</p><h2 id="modalTitle">Detalhes da entrega</h2><p>Rota Clara · Registro demonstrativo</p></div><button id="closeModal" class="icon-button" aria-label="Fechar detalhes">×</button></div><div id="detailContent"></div><div class="modal-footer"><button id="printBtn" class="refresh"><span aria-hidden="true">▤</span> Imprimir relatório</button><button id="closeModal2" class="primary">Fechar</button></div></dialog>
+  <div id="printArea" class="print-area" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
