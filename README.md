@@ -3,6 +3,10 @@
 Dashboard operacional de logística para consulta de cargas, programação, notas fiscais, placas, clientes e status.  
 **Projeto demonstrativo de portfólio de Leonardo Lanzi. Todos os dados, nomes, placas, notas fiscais e marcas do projeto são fictícios.** Não há integração com nenhuma empresa, serviço externo ou base de produção.
 
+## Demonstração online
+
+**[Acessar o painel interativo](https://leonardolanzi0.github.io/central-monitoramento-logistico/)** — sem login ou instalação.
+
 ## Objetivo
 
 Em uma operação de follow-up, uma viagem pode aparecer mais de uma vez na atualização da manhã e da tarde. Somar as linhas do acompanhamento sem tratamento pode distorcer os indicadores. Esta demonstração transforma registros de acompanhamento em cargas identificadas, exibe o registro mais recente de cada viagem e permite investigar as entregas com uma interface operacional.
@@ -59,12 +63,14 @@ A chave primária lógica utiliza cliente + NF; na falta de NF, cliente + placa 
 
 ## Execução local
 
-1. Extraia o ZIP.
+1. Clone este repositório ou baixe o arquivo em **Code → Download ZIP** e extraia-o.
 2. Abra `index.html` em Chrome, Edge, Brave ou Firefox moderno, ou sirva a pasta com:
    ```bash
    python -m http.server 8000
    ```
 3. Acesse `http://localhost:8000`.
+
+A versão `index.html` é autônoma e pronta para publicação. Para modificar o projeto e utilizar os módulos e a base regenerada, abra `index-modular.html`.
 
 ### Reproduzir a base
 
@@ -101,4 +107,4 @@ Esta base é inteiramente fictícia. Nenhuma informação, URL interna ou conex�
 
 ## Autor
 
-Leonardo Lanzi — projeto de portfólio em logística, análise de dados e BI, desenvolvido com apoio de IA.
+[Leonardo Lanzi](https://github.com/LeonardoLanzi0) — projeto de portfólio em logística, análise de dados e BI, desenvolvido com apoio de IA.
